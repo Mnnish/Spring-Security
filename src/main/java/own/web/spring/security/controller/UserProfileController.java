@@ -32,10 +32,10 @@ public class UserProfileController {
 
 	@Operation(summary = "Get Current User Profile", description = "Fetches current user profile!")
 	@GetMapping
-	@PreAuthorize(UserRoleAndAuthority.ADMIN)
+	@PreAuthorize(UserRoleAndAuthority.ROLE_ADMIN_AUTHORITY)
 	public ResponseEntity<UserProfileDTO> getCurrentUserProfile() {
 		User currenUser = SecurityUtils.getCurrentUser();
-		logger.info("Fetches current user profile");
+		logger.info("Fetches current user profile {}" + currenUser.getUsername());
 
 		try {
 			UserProfileDTO usProfile = userProfileService.getCurrentUserProfile(currenUser);

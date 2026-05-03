@@ -28,7 +28,7 @@ public class UserProfileServiceImpl implements UserProfileService {
 
 
 		switch (userRole) {
-		case UserRoleAndAuthority.ADMIN: {
+		case UserRoleAndAuthority.ROLE_ADMIN: {
 			//
 			break;
 		}
